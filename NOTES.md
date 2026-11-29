@@ -115,3 +115,20 @@ is held for the next new @makefunai post before the deadline.
 - source_withheld: true will be set on the submit call (verified as a
   required item; not yet submitted, so not yet applied).
 - Time left at this write (~08:55 WIB): ~4 hours to the 13:00 WIB deadline.
+
+## Submit — round 1 — 29 Nov 2026 ~10:42 WIB — REJECTED (entry_link)
+
+- Quota pre-check (live): entries_made 0, can_submit true, hard limit 40 left, day cap 6/6, entry fee null; acceptingSubmissions true. Deadline 29 Nov 13:00 WIB.
+- Commit submitted: 6e3304d90453bcd7b7b3f4e17214ddc7a86f50fa (POSTS.json with the 4 real post URLs + NOTES.md build log), pushed, verified via git ls-remote.
+- Bundle: ~/workspace/tools/makefun/bundles/boost-x-daily-20261129-0000-bundle.tar.gz (336,273 bytes, sha256 841d4ad8a8363398dd9678d663706c66c7d5d224910581cdc361c4eef2bf29d0). Sessions: builder 5bea8cdb (52 turns, 1 usage row attached) + parent check-worker 813a7c6c as --parent-session. Prompt file boost-x-daily-20261129-0000-prompt.txt, --prompt-origin scheduled (30-min check run 07:24 WIB, run bd3a6cee). Harness facts: muse / unrecorded / muse-spark-1.3 / meta / default; --mcp none.
+- Kit check: ok=true, zero failures. Authorship 65.1% (282/433 counted lines). transcripts_present PASS with the bundle (was the only FAIL before bundling). Play code read from POSTS.json: code 0 of 4.
+- Submit: kit CLI submit --competition boost-x-daily-20261129-0000 --repo-url https://github.com/Ci3hu1/boost-x-daily-20261129-0000 --commit 6e3304d... --bundle <above> --keypair ~/workspace/tools/makefun/makefun-keypair.json --json.
+- Result: submission 01a22565-3cac-7665-b5e8-3f37f2f85506, auto-title "Open Pulse". Stage check via API: status "failed", error entry_link.
+- Refusal (verbatim, HTTP 422): post 4 of the 4 named (2126883191751623103, quote D) quotes pool post 2126802318142456025, which post 1 of the 4 named (quote A) ties to already — each post an entry names must tie to a DIFFERENT pool post, so drop one of the two from the list.
+- NOTE (as flagged before submit): quote D targets pool post 2126802318142456025 (Snag) — the SAME pool post as quote A — whereas Draft D was written for the next NEW @makefunai post. Joni posted D himself this way and then approved the submit; submitted as approved. The gate refused exactly on this point.
+- Claim code saved ONLY to ~/.config/makefun/boost-x-daily-20261129-0000-submission.json (0600); not written here or anywhere else.
+- source_withheld in the record reads false; the kit CLI has no --source-withheld flag (withholding is the platform default for non-owners via --repo-url) — same as NI28 v1.
+- FIX OPTIONS (need Joni's fresh Setuju — the approved 4-post list is rejected, do NOT resubmit unchanged):
+  (a) Drop one of A/D from POSTS.json and resubmit the 3-post list (valid at once, no new X post needed; score from 3 posts).
+  (b) Joni posts a NEW quote tied to a DIFFERENT pool post (a new @makefunai post if one appears, or another in-pool post not yet used), then resubmit the 4-post list.
+  Either way: new POSTS.json commit + push, re-bundle, re-check, resubmit round 2 before 13:00 WIB today. At 07:50 WIB only 3 in-pool own posts were verified (Snag, Frontrun, floor deal-finder); whether a newer pool post exists was NOT verified at submit time.
