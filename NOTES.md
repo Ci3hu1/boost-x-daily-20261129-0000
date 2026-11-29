@@ -132,3 +132,20 @@ is held for the next new @makefunai post before the deadline.
   (a) Drop one of A/D from POSTS.json and resubmit the 3-post list (valid at once, no new X post needed; score from 3 posts).
   (b) Joni posts a NEW quote tied to a DIFFERENT pool post (a new @makefunai post if one appears, or another in-pool post not yet used), then resubmit the 4-post list.
   Either way: new POSTS.json commit + push, re-bundle, re-check, resubmit round 2 before 13:00 WIB today. At 07:50 WIB only 3 in-pool own posts were verified (Snag, Frontrun, floor deal-finder); whether a newer pool post exists was NOT verified at submit time.
+
+## Fix — round 2 candidate — 29 Nov 2026 ~11:0x WIB (cek rutin 30 mnt)
+
+- Fix option (a) applied: POSTS.json now lists 3 posts (A Snag, B Frontrun, C floor deal-finder); quote D dropped. Commit 0f6b476bd45647eea6ce1d7c136cc3ce76eb99bf, pushed, verified via git ls-remote (HEAD = 0f6b476).
+- Tests: 9/10 — the 1 fail is the stale "repo's own stand-in POSTS.json is refused" test: it expects main.ts to refuse the repo's POSTS.json, but POSTS.json now holds real post URLs (as the entry requires), so main.ts accepts it. Same 9/10 state as at the round-1 submit; not a regression.
+- NOT resubmitted — needs Joni's fresh 'Setuju' on this exact 3-post commit, then re-bundle + kit check re-run + submit round 2 before 13:00 WIB today (06:00 UTC). Option (b) still open if Joni posts a new quote to a different pool post.
+
+## Submit — round 2 — 29 Nov 2026 ~11:13 WIB — PASSED (stage scored)
+- Quota pre-check (live): entries_made 1, can_submit true, hard limit 40 left, day cap 6/6, entry fee null; acceptingSubmissions true. Deadline 29 Nov 13:00 WIB.
+- Commit submitted: 0f6b476bd45647eea6ce1d7c136cc3ce76eb99bf (POSTS.json 3 posts A/B/C; quote D dropped — fixes round-1 entry_link). Tree clean at bundle time (NOTES.md fix section stashed, restored after).
+- Bundle v2: ~/workspace/tools/makefun/bundles/boost-x-daily-20261129-0000-bundle-v2.tar.gz (432,537 bytes, sha256 93ec03718ffcd819dead6abfad02ae6136b41a81c44abdcd15e36989394dbe3d). Fresh kit v2 (~/workspace/tools/makefun/boost-x-daily-20261129-0000-kit-v2/). Sessions: builder 5bea8cdb + fix worker 410648f5 (30-min check run b15e385a) as --session; parent check-worker 813a7c6c as --parent-session. Usage v2 file: 4 rows, 2 attached (builder + fix worker; parent rows left out, same as round 1). Prompt file boost-x-daily-20261129-0000-prompt.txt, --prompt-origin scheduled, --prompt-via '30-min check run b15e385a, 29 Nov 2026 ~10:54 WIB (round-2 fix)'. Harness facts muse/unrecorded/muse-spark-1.3/meta/default; --mcp none.
+- Kit check (fresh v2 kit): ok=true, zero failures. Authorship 62.5% (282/451 counted lines). Play code read from POSTS.json: code 0 of 4.
+- Submit: FRESH kit v2 CLI worked (no dispatcher error this time — the "fetch failed (The client is destroyed)" gotcha from the Vibration submit did NOT reproduce here).
+- Result: submission 01a22581-d4ad-7278-8a43-9d705ab6331f, auto-title "Neat Gauge", round 2. CLI wait: "passed its checks (stage scored)". Stage check via API ~11:14: status "finished", dev run finished, performance score 0, valid 1, views 24, passed true, ranked true (metric board — score builds from engagement: 2x reposts + 2x quotes + 1x like per post; views break ties).
+- Claim code saved ONLY to ~/.config/makefun/boost-x-daily-20261129-0000-submission-v2.json (0600); round-1 claim stays in ...-submission.json. Not written here or anywhere else.
+- source_withheld in the record reads false; the kit CLI has no --source-withheld flag (withholding is the platform default for non-owners via --repo-url) — same as NI28 v1 and round 1.
+- Posts must stay up + account public until results (13 Dec 2026).
