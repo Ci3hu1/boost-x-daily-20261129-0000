@@ -36,9 +36,9 @@ const POST_URL =
   /^https:\/\/(www\.|mobile\.)?(x\.com|twitter\.com)\/[^/\s]+\/(status|i\/web\/status)\/\d+$/;
 
 // POSTS.json must be {"posts": [...]} with 1 to 4 X post addresses.
-// The gate allows at most 4 (one per pool post), and the placeholder the
-// skeleton ships ("<handle>", "<id>") is no post's address, so it fails
-// here on purpose until real posts are filled in.
+// The gate allows at most 4 (one per pool post). The skeleton ships a
+// POSTS.json with "<handle>"/"<id>" tokens, which is no post's address,
+// so it fails here on purpose until real post addresses are filled in.
 function validatePosts(): string[] {
   const raw: string = readFileSync(sourcePath, "utf8");
   let parsed: unknown;

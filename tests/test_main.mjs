@@ -1,7 +1,7 @@
 // Tests for main.ts — run with: npm test  (node --test tests/test_main.mjs)
 // main.ts is TypeScript; Node 24 runs it directly. The tests drive it
 // through a scratch bot dir (MAKEFUN_BOT_DIR) so the repo's own
-// placeholder POSTS.json is never overwritten.
+// stand-in POSTS.json is never overwritten.
 
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -103,7 +103,7 @@ test("malformed JSON is refused", () => {
   }
 });
 
-test("placeholder POSTS.json is refused", () => {
+test("stand-in POSTS.json is refused", () => {
   const { dir, botDir, outDir } = scratch();
   try {
     writeFileSync(
@@ -188,7 +188,7 @@ test("twitter.com address passes", () => {
   }
 });
 
-test("repo's own placeholder POSTS.json is refused by main.ts", () => {
+test("repo's own stand-in POSTS.json is refused by main.ts", () => {
   const res = spawnSync(process.execPath, [mainTs], {
     cwd: repoDir,
     env: { ...process.env, MAKEFUN_BOT_DIR: repoDir, MAKEFUN_OUTPUT_DIR: join(repoDir, "out") },

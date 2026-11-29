@@ -62,7 +62,7 @@ judged one: there is no judge model and no hidden judge reasons to read.
 - `main.ts` (Node 22, stdlib only): validates `POSTS.json` (1–4 real
   X post addresses) and copies it to the grader's output location,
   mode 0644. It computes no score.
-- `POSTS.json`: the list of Joni's post addresses. Placeholder until he
+- `POSTS.json`: the list of Joni's post addresses. Stand-in until he
   posts; replaced with the real addresses (copy-link from each post)
   before submit.
 - `DRAFTS.md`: the 4 quote texts with their target pool posts, each

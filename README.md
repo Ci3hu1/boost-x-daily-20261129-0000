@@ -35,7 +35,7 @@ It computes no score — the posts are the entry.
 
 ## Status
 
-v1 skeleton, 29 Nov 2026. `POSTS.json` is a placeholder until Joni posts
+v1 skeleton, 29 Nov 2026. `POSTS.json`  is a stand-in until Joni posts
 the 4 drafted quotes from @ci3hu1 (see `DRAFTS.md`) and hands back the post
 links. Not submitted — submit needs his 'Setuju' on the exact entry.
 
